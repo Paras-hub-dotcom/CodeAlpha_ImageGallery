@@ -1,0 +1,202 @@
+/* --- Global Styles & Typography --- */
+:root {
+    --bg-color: #fdfdfd; /* Clean off-white */
+    --surface-color: #ffffff;
+    --deep-ocean: #0d2137; /* Primary dark color */
+    --steel-gray: #7d8da1; /* Muted gray for text */
+    --vibrant-teal: #1abc9c; /* Accent color */
+    --white-text: #ffffff;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--deep-ocean);
+}
+
+/* --- Header & Buttons --- */
+.navbar.bg-dark {
+    background-color: var(--deep-ocean) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.display-4 {
+    color: var(--deep-ocean);
+    font-weight: 600;
+}
+
+.lead.text-muted {
+    color: var(--steel-gray) !important;
+}
+
+/* Modern pill-shaped button styling */
+.filter-btn {
+    border: 2px solid #e0e0e0;
+    color: var(--steel-gray);
+    font-weight: 600;
+    border-radius: 50px; /* Pill shape */
+    padding: 8px 24px;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.filter-btn:hover {
+    background-color: var(--deep-ocean);
+    border-color: var(--deep-ocean);
+    color: var(--white-text);
+}
+
+.filter-btn.active {
+    background-color: var(--vibrant-teal) !important;
+    border-color: var(--vibrant-teal) !important;
+    color: white !important;
+    box-shadow: 0 5px 15px rgba(26, 188, 156, 0.4);
+}
+
+/* --- Gallery Item Styling & Hover Effect --- */
+.gallery-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px; /* Softer radius */
+    box-shadow: 0 8px 24px rgba(13, 33, 55, 0.1); /* Softer, deeper shadow */
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: pointer;
+}
+
+.gallery-wrapper img {
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1); /* Smoother zoom */
+}
+
+.gallery-wrapper:hover {
+    box-shadow: 0 16px 32px rgba(13, 33, 55, 0.15);
+    transform: translateY(-10px) scale(1.02);
+}
+
+.gallery-wrapper:hover img {
+    transform: scale(1.2);
+}
+
+/* Elegant overlay effect */
+.gallery-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem;
+    background: linear-gradient(to top, rgba(13, 33, 55, 0.95), transparent);
+    color: var(--white-text);
+    opacity: 0;
+    transform: translateY(100%);
+    transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.gallery-wrapper:hover .gallery-info {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.gallery-title {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.gallery-item.hide {
+    display: none;
+}
+
+/* --- Bootstrap Modal (Lightbox) Customization --- */
+#galleryModal .modal-dialog {
+    max-width: 90vw;
+}
+
+#galleryModal .modal-content {
+    background-color: rgba(13, 33, 55, 0.9); /* Semi-transparent deep ocean */
+    backdrop-filter: blur(12px) saturate(180%); /* Frosted glass effect */
+    box-shadow: none;
+    border: none;
+}
+
+.modal-img {
+    width: 100%;
+    height: auto;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 16px;
+    box-shadow: 0 0 40px rgba(26, 188, 156, 0.2); /* Subtle teal glow */
+}
+
+.btn-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+    filter: invert(1) grayscale(100%) brightness(200%); /* Pure white */
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+.btn-close:hover {
+    opacity: 1;
+}
+
+.modal-caption {
+    margin-top: 20px;
+    color: var(--white-text);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-prev, .modal-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2.5rem;
+    color: white;
+    background-color: rgba(0,0,0,0.2);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    padding: 0;
+}
+
+.modal-prev:hover, .modal-next:hover {
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-prev {
+    left: 15px;
+}
+
+.modal-next {
+    right: 15px;
+}
+
+/* --- Form Section --- */
+.needs-validation .form-control:valid {
+    border-color: #2ecc71;
+}
+
+.needs-validation .form-control:invalid {
+    border-color: #e74c3c;
+}
+
+.btn-success {
+    background-color: var(--vibrant-teal);
+    border: none;
+    padding: 10px 30px;
+}
+.btn-success:hover {
+    background-color: #16a085; /* Darker teal */
+}
